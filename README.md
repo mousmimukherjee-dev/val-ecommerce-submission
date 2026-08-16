@@ -1,0 +1,122 @@
+# VAL — Minimal Fashion E-Commerce
+
+VAL is a minimal fashion e-commerce application with an editorial-inspired design. It allows visitors to browse products by category, view individual product details, add items to a shopping bag, adjust quantities, and see a live order summary with an automatically calculated discount and total.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **State management:** React Context API
+- **Testing:** Jest + React Testing Library
+- **Testing utilities:** `@testing-library/react`, `@testing-library/jest-dom`
+
+---
+
+## Features
+
+### Product browsing
+
+- Products can be browsed from the main products page.
+- Products can be filtered by category.
+- The available categories are:
+  - Women
+  - Men
+  - Kids
+  - Home
+  - Beauty
+
+### Product details
+
+- Each product has its own detail page.
+- The product detail page displays:
+  - Product image
+  - Product name
+  - Product description
+  - Product price
+  - "Add to Bag" button
+
+### Bag 
+
+- Removing a product decreases its quantity by one.
+- A product is removed entirely from the bag once its quantity reaches zero.
+- The order summary (subtotal, discount, total) updates automatically whenever the cart changes.
+- When the bag is empty, an empty-state message is displayed:
+  - Heading: "YOUR BASKET IS EMPTY"
+  - Subtext: "The items you add will be shown here"
+
+### Order summary
+
+The shopping bag displays a live order summary containing:
+
+- Subtotal
+- Discount
+- Total
+
+The values update automatically when products are added, removed, or their quantities change.
+
+The discount is calculated as **10% of the subtotal**.
+
+### Navigation
+
+- The navigation contains links to the product categories.
+- The navigation also provides price sorting options.
+- The navigation is hidden on the cartpage.
+- The header contains the VAL wordmark and a link to the shopping bag.
+
+---
+
+## Pages / Routes
+
+| Route | Description |
+
+| `/` | Home page | Displays all products |
+| `/products/[category]` | Displays products filtered by category |
+| `/productpage/[id]/[category]` | Displays an individual product |
+| `/cartpage` | Shopping bag and order summary |
+
+Examples of category routes:
+
+/products/Women
+/products/Men
+/products/Kids
+/products/Home
+/products/Beauty
+
+The application contains 12 products across five categories:
+
+- **Women:** Oversized Linen Shirt, Silk Slip Dress, Wide-Leg Trousers
+- **Men:** Trench Coat, Tapered Trousers, Canvas Utility Jacket
+- **Kids:** Striped Cotton Tee, Dungarees
+- **Home:** Linen Duvet Cover, Ceramic Mug Set
+- **Beauty:** Rosehip Face Oil, Hydrating Body Cream
+
+Each product has an id, name, price, category, image, and description.
+
+## Data
+
+Product data is included at `src/data/data.ts`.
+
+## Screenshots
+
+### Product listing
+
+![Products Page](public/images/products.png)
+
+### Category page
+
+![Category page](public/images/product-category.png)
+
+### Product detail
+
+![Product detail](public/images/product-detail.png)
+
+### Shopping bag
+
+![Shopping bag](public/images/product-cart.png)
+
+## Testing
+
+All tests are located in the `__tests__` directory.
